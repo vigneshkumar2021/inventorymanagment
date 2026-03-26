@@ -7,7 +7,7 @@ use App\Http\Controllers\Api\WarehouseController;
 
 Route::post('/login', [AuthController::class, 'login']);
 
-Route::middleware(['web', 'auth'])->group(function () {
+Route::middleware('auth:sanctum')->group(function () {
     Route::get('/products', [ProductController::class, 'index']);
     Route::post('/stock', [StockController::class, 'updateOrCreate']);
     Route::get('/warehouse/{id}/report', [WarehouseController::class, 'report']);
